@@ -1,31 +1,38 @@
 {
-    "xsappname": "myapp2",
-    "tenant-mode": "dedicated",
-    "scopes": [
-        {
-            "name": "$XSAPPNAME.Display",
-            "description": "Display Users"
-        },
-        {
-            "name": "$XSAPPNAME.Update",
-            "description": "Update Users"
-        }
-    ],
-    "role-templates": [
-        {
-            "name": "Viewer",
-            "description": "View Users",
-            "scope-references": [
-                "$XSAPPNAME.Display"
-            ]
-        },
-        {
-            "name": "Manager",
-            "description": "Maintain Users",
-            "scope-references": [
-                "$XSAPPNAME.Display",
-                "$XSAPPNAME.Update"
-            ]
-        }
+  "xsappname": "myapp2",
+  "tenant-mode": "dedicated",
+  "description": "Security profile for secured Node.js app",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.Display",
+      "description": "Display Users"
+    },
+    {
+      "name": "$XSAPPNAME.Update",
+      "description": "Update Users"
+    }
+  ],
+  "role-templates": [
+    {
+      "name": "Viewer",
+      "description": "View Users",
+      "scope-references": [
+        "$XSAPPNAME.Display"
+      ]
+    },
+    {
+      "name": "Manager",
+      "description": "Maintain Users",
+      "scope-references": [
+        "$XSAPPNAME.Display",
+        "$XSAPPNAME.Update"
+      ]
+    }
+  ],
+  "oauth2-configuration": {
+    "redirect-uris": [
+      "https://approuter1-12345671-3.cfapps.us10-001.hana.ondemand.com/login/callback",
+      "https://approuter1-12345671-3.cfapps.us10-001.hana.ondemand.com/**"
     ]
+  }
 }
